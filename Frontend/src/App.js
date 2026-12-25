@@ -22,7 +22,7 @@ function App() {
         <Navbar showlogin={setShowlogin} />
         <Routes>
           <Route path='/' element={<Home />} />
-          <Route path='/cart' element={<Cart />} />
+          <Route path='/cart' element={<Cart setShowlogin={setShowlogin}/>} />
           <Route path='/order' element={<Placeorder />} />
           <Route path='/verify' element={<Verify />} />
           <Route path='/myorders' element={<MyOrders />} />
