@@ -24,8 +24,17 @@ const addFood = async (req, res) => {
 // Add food list items
 const listFood = async (req, res) => {
     try {
-        const foods = await foodModel.find({});
-        res.json({ success: true, data: foods })
+        const page = Math.max(1, Number(req.query.page) || 1);
+        const limit = 8;
+        const skip = (page - 1) * limit;
+        const category = req.query.category || "All"
+        const filter = category === "All" ? {} : {category: category}
+
+        const totalFoodItems = await foodModel.countDocuments();
+
+        const foods = await foodModel.find(filter).skip(skip).limit(limit);
+        
+        res.json({ success: true, data: foods, currentPage: page, totalPages: Math.ceil(totalFoodItems/limit), hasMore: page * limit < totalFoodItems });
     } catch (error) {
         console.log(error)
         res.json({ success: false, message: "Error" })
